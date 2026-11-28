@@ -1,17 +1,64 @@
 ---
 const stores = [
-  { name: 'App Store', icon: '<rect x="6" y="2" width="12" height="20" rx="3"></rect><path d="M11 18h2"></path>' },
-  { name: 'Google Play', icon: '<path d="M6 3l14 9-14 9z"></path>' },
+  {
+    name: "App Store",
+    icon: '<rect x="6" y="2" width="12" height="20" rx="3"></rect><path d="M11 18h2"></path>',
+    isReady: false,
+  },
+  {
+    name: "Google Play",
+    icon: '<path d="M6 3l14 9-14 9z"></path>',
+    isReady: false,
+  },
+  {
+    name: "Versión Android Beta",
+    icon: `<svg xmlns="http://www.w3.org/2000/svg" style="display:none"><symbol xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" id="svgrepo-524036">
+<path d="M17 9.00195C19.175 9.01406 20.3529 9.11051 21.1213 9.8789C22 10.7576 22 12.1718 22 15.0002V16.0002C22 18.8286 22 20.2429 21.1213 21.1215C20.2426 22.0002 18.8284 22.0002 16 22.0002H8C5.17157 22.0002 3.75736 22.0002 2.87868 21.1215C2 20.2429 2 18.8286 2 16.0002L2 15.0002C2 12.1718 2 10.7576 2.87868 9.87889C3.64706 9.11051 4.82497 9.01406 7 9.00195" stroke="#fff" stroke-width="1.5" stroke-linecap="round"/>
+<path d="M12 2L12 15M12 15L9 11.5M12 15L15 11.5" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</symbol></svg>
+<svg aria-hidden="true"><use href="#svgrepo-524036" /></svg>`,
+    isReady: true,
+    url: "https://bit.ly/4AnfmDJ",
+    version: "V1.5.4",
+  },
 ];
 ---
 
 <section id="descarga" class="section">
   <div class="container">
     <div class="box">
-      <svg class="rings" width="420" height="420" viewBox="0 0 420 420" fill="none" aria-hidden="true">
-        <circle cx="210" cy="210" r="120" stroke="#FFFFFF" stroke-opacity="0.14" stroke-width="2"></circle>
-        <circle cx="210" cy="210" r="170" stroke="#FFFFFF" stroke-opacity="0.10" stroke-width="2"></circle>
-        <circle cx="210" cy="210" r="208" stroke="#FFFFFF" stroke-opacity="0.07" stroke-width="2"></circle>
+      <svg
+        class="rings"
+        width="420"
+        height="420"
+        viewBox="0 0 420 420"
+        fill="none"
+        aria-hidden="true"
+      >
+        <circle
+          cx="210"
+          cy="210"
+          r="120"
+          stroke="#FFFFFF"
+          stroke-opacity="0.14"
+          stroke-width="2"
+        ></circle>
+        <circle
+          cx="210"
+          cy="210"
+          r="170"
+          stroke="#FFFFFF"
+          stroke-opacity="0.10"
+          stroke-width="2"
+        ></circle>
+        <circle
+          cx="210"
+          cy="210"
+          r="208"
+          stroke="#FFFFFF"
+          stroke-opacity="0.07"
+          stroke-width="2"
+        ></circle>
       </svg>
       <div class="copy">
         <h2>Tu próxima compra empieza con el 45%.</h2>
@@ -19,9 +66,30 @@ const stores = [
       </div>
       <div class="badges">
         {stores.map((s) => (
-          <a href="#descarga" class="badge" aria-label={`Próximamente en ${s.name}`}>
-            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={s.icon} />
-            <span><small>Próximamente en</small><strong>{s.name}</strong></span>
+          <a
+            href={!s.isReady ? `#descarga` : `${s.url}`}
+            class="badge"
+            aria-label={!s.isReady ? `Próximamente en ${s.name}` : `${s.name}`}
+          >
+            <svg
+              width="26"
+              height="26"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="#FFFFFF"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+              set:html={s.icon}
+            />
+            <span>
+              <small>
+                {!s.isReady ? `Próximamente en ${s.name}` : `${s.name}`}
+              </small>
+              <strong>{s.name}</strong>
+              <small>{s.version ?? ""}</small>
+            </span>
           </a>
         ))}
       </div>
@@ -31,32 +99,93 @@ const stores = [
 
 <style>
   .box {
-    padding: clamp(36px, 5vw, 72px); border-radius: clamp(28px, 3vw, 40px);
-    background: var(--accent); color: #fff;
-    display: flex; justify-content: space-between; align-items: center; gap: 48px;
-    position: relative; overflow: hidden;
+    padding: clamp(36px, 5vw, 72px);
+    border-radius: clamp(28px, 3vw, 40px);
+    background: var(--accent);
+    color: #fff;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 48px;
+    position: relative;
+    overflow: hidden;
   }
-  .rings { position: absolute; right: -80px; top: -120px; }
-  .copy { display: flex; flex-direction: column; gap: 16px; max-width: 640px; position: relative; }
-  h2 { font-size: clamp(2.25rem, 3vw + 1.2rem, 3.75rem); line-height: 1.02; letter-spacing: -0.035em; font-weight: 800; }
-  p { font-size: clamp(17px, 0.5vw + 15px, 20px); line-height: 1.5; color: var(--accent-soft); }
-  .badges { display: flex; flex-direction: column; gap: 12px; position: relative; }
+  .rings {
+    position: absolute;
+    right: -80px;
+    top: -120px;
+  }
+  .copy {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    max-width: 640px;
+    position: relative;
+  }
+  h2 {
+    font-size: clamp(2.25rem, 3vw + 1.2rem, 3.75rem);
+    line-height: 1.02;
+    letter-spacing: -0.035em;
+    font-weight: 800;
+  }
+  p {
+    font-size: clamp(17px, 0.5vw + 15px, 20px);
+    line-height: 1.5;
+    color: var(--accent-soft);
+  }
+  .badges {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    position: relative;
+  }
   .badge {
-    width: 260px; height: 64px; padding: 0 22px; border-radius: 16px;
-    background: var(--ink); color: #fff; text-decoration: none;
-    display: flex; align-items: center; gap: 14px;
+    width: 260px;
+    height: 64px;
+    padding: 0 22px;
+    border-radius: 16px;
+    background: var(--ink);
+    color: #fff;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 14px;
   }
-  .badge:hover { color: #fff; background: #000; }
-  .badge span { display: flex; flex-direction: column; }
-  .badge small { font-size: 12px; color: var(--dark-text); }
-  .badge strong { font-size: 18px; font-weight: 700; }
+  .badge:hover {
+    color: #fff;
+    background: #000;
+  }
+  .badge span {
+    display: flex;
+    flex-direction: column;
+  }
+  .badge small {
+    font-size: 12px;
+    color: var(--dark-text);
+  }
+  .badge strong {
+    font-size: 18px;
+    font-weight: 700;
+  }
 
   @media (max-width: 960px) {
-    .box { flex-direction: column; align-items: flex-start; gap: 32px; }
-    .badges { flex-direction: row; flex-wrap: wrap; }
+    .box {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 32px;
+    }
+    .badges {
+      flex-direction: row;
+      flex-wrap: wrap;
+    }
   }
   @media (max-width: 560px) {
-    .badges { width: 100%; flex-direction: column; }
-    .badge { width: 100%; }
+    .badges {
+      width: 100%;
+      flex-direction: column;
+    }
+    .badge {
+      width: 100%;
+    }
   }
 </style>
